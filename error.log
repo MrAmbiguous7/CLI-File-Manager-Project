@@ -1,0 +1,27 @@
+main.cpp: In function ‘int main()’:
+main.cpp:12:3: error: ‘MenuOption’ was not declared in this scope
+   12 |   MenuOption personChoice = one.getUserChoice();
+      |   ^~~~~~~~~~
+main.cpp:13:23: error: ‘personChoice’ was not declared in this scope
+   13 |   one.parseUserChoice(personChoice);
+      |                       ^~~~~~~~~~~~
+FileManage.cpp: In constructor ‘FileManage::FileManage(std::string, std::string)’:
+FileManage.cpp:91:105: error: expected primary-expression before ‘someFileName’
+   91 | FileManage::FileManage(std::string someFileName, std::string someFileContents) : FileManage(std::string someFileName), currentPath(std::filesystem::current_path()), fileName(currentPath.string() + someFileName) {
+      |                                                                                                         ^~~~~~~~~~~~
+FileManage.cpp:91:163: error: mem-initializer for ‘FileManage::currentPath’ follows constructor delegation
+   91 | FileManage::FileManage(std::string someFileName, std::string someFileContents) : FileManage(std::string someFileName), currentPath(std::filesystem::current_path()), fileName(currentPath.string() + someFileName) {
+      |                                                                                                                                                                   ^
+FileManage.cpp:91:210: error: mem-initializer for ‘FileManage::fileName’ follows constructor delegation
+   91 | FileManage::FileManage(std::string someFileName, std::string someFileContents) : FileManage(std::string someFileName), currentPath(std::filesystem::current_path()), fileName(currentPath.string() + someFileName) {
+      |                                                                                                                                                                                                                  ^
+UserMenu.cpp:4:6: error: variable or field ‘parseUserChoice’ declared void
+    4 | void UserMenu::parseUserChoice(UserMenu::MenuOptions userChoice) {
+      |      ^~~~~~~~
+UserMenu.cpp:4:42: error: ‘MenuOptions’ is not a member of ‘UserMenu’
+    4 | void UserMenu::parseUserChoice(UserMenu::MenuOptions userChoice) {
+      |                                          ^~~~~~~~~~~
+UserMenu.cpp: In function ‘UserMenu::MenuOption getUserChoice()’:
+UserMenu.cpp:102:22: error: ‘MenuOption’ does not name a type
+  102 |   return static_cast<MenuOption>(userChoice);
+      |                      ^~~~~~~~~~

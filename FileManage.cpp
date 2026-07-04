@@ -6,6 +6,7 @@ bool FileManage::extractFileContents() {
     return false;
   }
   else {
+    // this is a good place to switch the default "fileContents" from being a string to being processed line by line so that the filebuffer can index easier and more efficient
     std::string line;
     while (std::getline(file, line)) {
         fileContents.append(line);
@@ -43,13 +44,17 @@ FileManage::FileManage() : currentPath(std::filesystem::current_path()), fileCon
 FileManage::FileManage(std::string someFileName) : currentPath(std::filesystem::current_path()), fileContents(""), fileName(std::filesystem::current_path().string() + someFileName) {
   std::filesystem::path tempPath(currentPath.string() + someFileName);
   if (std::filesystem::exists(tempPath)) {
-    std::cout << "Editing existing file\n";
+    std::cout << "Editing existing file\n" + someFileName;
     std::ofstream file(someFileName, std::ios::app | std::ios::out);
     if (!file) {
       throw std::runtime_error("Error opening file");
     }
     else {
-      fileContents << file;
+      std::ifstream someFile(someFileName, std::ios::in);
+      std::string line;
+      while (getline(someFile, line)) {
+          fileContents += line + "\n";
+          }
     }
     file.close();
   }
@@ -136,6 +141,7 @@ void FileManage::getFileName() {
 void FileManage::getFilePath() {
   std::cout << this->fileName << "\n";
 }
+// this is a big one that I would have to change because of the way that it is being parsed into a string
 bool FileManage::readFileContents() {
   std::ifstream file(this->fileName, std::ios::in);
   if (!file) {
